@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { getApplications } from "./applications";
+import { fakeApplication1 } from "../__fixtures__/applications.fixture";
 
 global.fetch = vi.fn();
 
@@ -46,19 +47,6 @@ describe("getApplications", () => {
     });
   });
 });
-
-const fakeApplication1 = {
-  id: 1,
-  first_name: "Miles",
-  last_name: "Espinosa",
-  loan_amount: 37597,
-  loan_type: "Flexi-Loan",
-  email: "milesespinoza@qnekt.com",
-  company: "Qnekt",
-  date_created: "2021-08-10",
-  expiry_date: "2021-12-02",
-  avatar: "fakeurl",
-};
 
 const firstLink =
   '<http://localhost:3001/api/applications?_page=1&_limit=5>; rel="first"';
