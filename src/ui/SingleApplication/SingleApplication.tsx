@@ -21,7 +21,7 @@ const SingleApplication = ({ application }) => {
       </div>
       <div className={styles.cell}>
         <sub>Email</sub>
-        {application.email}
+        <a href={`mailto:${application.email}`}>{application.email}</a>
       </div>
       <div className={styles.cell}>
         <sub>Loan Amount</sub>

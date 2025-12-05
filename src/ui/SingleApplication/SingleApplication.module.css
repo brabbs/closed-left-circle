@@ -21,3 +21,13 @@
   color: #999;
   margin-bottom: 5px;
 }
+
+.cell a {
+  color: #0056b3;
+  text-decoration: none;
+}
+
+.cell a:visited {
+  color: #7a00b3;
+  text-decoration: none;
+}
