@@ -13,7 +13,8 @@ const Applications = () => {
   useEffect(() => {
     const loadApplications = async () => {
       setLoading(true);
-      const { applications: newApplications, pageAvailable } = await getApplications(page);
+      const { applications: newApplications, pageAvailable } =
+        await getApplications(page);
       setPageAvailable(pageAvailable);
       setApplications([...applications, ...newApplications]);
       setLoading(false);
