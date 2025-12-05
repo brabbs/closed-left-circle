@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import SingleApplication from "./SingleApplication";
-import { Button } from "./ui/Button/Button";
+import SingleApplication from "../SingleApplication/SingleApplication";
+import { Button } from "../Button/Button";
 import styles from "./Applications.module.css";
 
 const Applications = () => {
