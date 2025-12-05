@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import SingleApplication from "../SingleApplication/SingleApplication";
 import { Button } from "../Button/Button";
 import styles from "./Applications.module.css";
+import { getApplications } from "../../api/applications";
 
 const Applications = () => {
   const [applications, setApplications] = useState([]);
@@ -12,11 +13,8 @@ const Applications = () => {
   useEffect(() => {
     const loadApplications = async () => {
       setLoading(true);
-      const response = await fetch(
-        `http://localhost:3001/api/applications?_page=${page}&_limit=5`
-      );
-      setPageAvailable(response.headers.get("link")?.includes('rel="next"'));
-      const newApplications = await response.json();
+      const { applications: newApplications, pageAvailable } = await getApplications(page);
+      setPageAvailable(pageAvailable);
       setApplications([...applications, ...newApplications]);
       setLoading(false);
     };
